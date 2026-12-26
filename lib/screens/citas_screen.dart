@@ -1,3 +1,5 @@
+import '../models/cita.dart';
+import 'nueva_cita_sheet.dart';
 import 'package:flutter/material.dart';
 import '../data/app_servicios.dart';
 
@@ -14,8 +16,23 @@ class CitasScreen extends StatelessWidget {
     const nombres = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
     final colores = Theme.of(context).colorScheme;
 
-    return Scaffold(
+       return Scaffold(
       appBar: AppBar(title: const Text('Calendario')),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () async {
+          final cita = await showModalBottomSheet<Cita>(
+            context: context,
+            isScrollControlled: true,
+            builder: (_) => NuevaCitaSheet(clientes: app.clientes),
+          );
+          if (cita != null) {
+            app.citas.add(cita);
+            alCambiar();
+          }
+        },
+        icon: const Icon(Icons.add),
+        label: const Text('Nueva cita'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
