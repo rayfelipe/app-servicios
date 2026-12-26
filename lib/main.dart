@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/inicio_screen.dart';
+import 'screens/home_shell.dart';   // en lugar de inicio_screen.dart
 
 void main() => runApp(const AppServiciosApp());
 
@@ -19,7 +19,7 @@ class AppServiciosApp extends StatelessWidget {
         useMaterial3: true,
       ),
       themeMode: ThemeMode.system,
-      home: const InicioScreen(),
+      home: const HomeShell(),      // en lugar de InicioScreen()
     );
   }
 }

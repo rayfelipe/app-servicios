@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import '../data/app_servicios.dart';
+import 'inicio_screen.dart';
+import 'pantalla_vacia.dart';
+
+class HomeShell extends StatefulWidget {
+  const HomeShell({super.key});
+
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  final AppServicios app = AppServicios.demo();
+  int _indice = 0;
+
+  void _irA(int i) => setState(() => _indice = i);
+  void _refrescar() => setState(() {});
+
+  @override
+  Widget build(BuildContext context) {
+    final pantallas = [
+      InicioScreen(app: app, irA: _irA, alCambiar: _refrescar),
+      const PantallaVacia('Citas'),
+      const PantallaVacia('CRM'),
+      const PantallaVacia('Órdenes'),
+      const PantallaVacia('Facturas'),
+    ];
+
+    return Scaffold(
+      body: IndexedStack(index: _indice, children: pantallas),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _indice,
+        onDestinationSelected: _irA,
+        destinations: const [
+          NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: 'Inicio'),
+          NavigationDestination(
+              icon: Icon(Icons.calendar_month_outlined),
+              selectedIcon: Icon(Icons.calendar_month),
+              label: 'Citas'),
+          NavigationDestination(
+              icon: Icon(Icons.people_outline),
+              selectedIcon: Icon(Icons.people),
+              label: 'CRM'),
+          NavigationDestination(
+              icon: Icon(Icons.receipt_long_outlined),
+              selectedIcon: Icon(Icons.receipt_long),
+              label: 'Órdenes'),
+          NavigationDestination(
+              icon: Icon(Icons.credit_card_outlined),
+              selectedIcon: Icon(Icons.credit_card),
+              label: 'Facturas'),
+        ],
+      ),
+    );
+  }
+}

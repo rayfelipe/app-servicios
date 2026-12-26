@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import '../data/app_servicios.dart';
+import 'pantalla_vacia.dart';
 
-class InicioScreen extends StatefulWidget {
-  const InicioScreen({super.key});
+class InicioScreen extends StatelessWidget {
+  final AppServicios app;
+  final void Function(int) irA;
+  final VoidCallback alCambiar;
 
-  @override
-  State<InicioScreen> createState() => _InicioScreenState();
-}
-
-class _InicioScreenState extends State<InicioScreen> {
-  final AppServicios app = AppServicios.demo();
+  const InicioScreen({
+    super.key,
+    required this.app,
+    required this.irA,
+    required this.alCambiar,
+  });
 
   String _fechaHoy() {
     const dias = [
@@ -23,16 +26,14 @@ class _InicioScreenState extends State<InicioScreen> {
     return '${dias[hoy.weekday - 1]} ${hoy.day} de ${meses[hoy.month - 1]}';
   }
 
-  void _aviso(String texto) {
+  void _nuevaOrden(BuildContext context) {
+    final orden = app.generarOrden(app.clientes[1]);
+    alCambiar();
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(texto)));
-  }
-
-  void _nuevaOrden() {
-    final orden = app.generarOrden(app.clientes[1]);
-    setState(() {});
-    _aviso('Orden OS-${orden.numero} generada');
+      ..showSnackBar(
+        SnackBar(content: Text('Orden OS-${orden.numero} generada')),
+      );
   }
 
   @override
@@ -40,12 +41,17 @@ class _InicioScreenState extends State<InicioScreen> {
     final texto = Theme.of(context).textTheme;
 
     final modulos = [
-      _Modulo(Icons.receipt_long, 'OMS', () => _aviso('OMS: próximamente')),
-      _Modulo(Icons.people, 'CRM', () => _aviso('CRM: próximamente')),
-      _Modulo(Icons.extension, 'Enabler', () => _aviso('Enabler: próximamente')),
-      _Modulo(Icons.credit_card, 'Facturación', () => _aviso('Facturación: próximamente')),
-      _Modulo(Icons.calendar_month, 'Calendario', () => _aviso('Calendario: próximamente')),
-      _Modulo(Icons.add_circle_outline, 'Nueva orden', _nuevaOrden),
+      _Modulo(Icons.receipt_long, 'OMS', () => irA(3)),
+      _Modulo(Icons.people, 'CRM', () => irA(2)),
+      _Modulo(Icons.extension, 'Enabler', () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const PantallaVacia('Enabler')),
+        );
+      }),
+      _Modulo(Icons.credit_card, 'Facturación', () => irA(4)),
+      _Modulo(Icons.calendar_month, 'Calendario', () => irA(1)),
+      _Modulo(Icons.add_circle_outline, 'Nueva orden', () => _nuevaOrden(context)),
     ];
 
     return Scaffold(
@@ -123,7 +129,7 @@ class _ModuloCard extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(modulo.icono, size: 28),
+            Icon(modulo.icono, size: 28, color: Theme.of(context).colorScheme.primary),
             const SizedBox(height: 6),
             Text(
               modulo.nombre,
@@ -152,9 +158,12 @@ class _Kpi extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              valor,
-              style: texto.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-            ),
+  valor,
+  style: texto.titleLarge?.copyWith(
+    fontWeight: FontWeight.bold,
+    color: Theme.of(context).colorScheme.primary,
+  ),
+),
             Text(etiqueta, style: texto.bodySmall),
           ],
         ),
