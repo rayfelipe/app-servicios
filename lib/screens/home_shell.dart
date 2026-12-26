@@ -1,3 +1,4 @@
+import 'citas_screen.dart';
 import 'package:flutter/material.dart';
 import '../data/app_servicios.dart';
 import 'inicio_screen.dart';
@@ -21,7 +22,7 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final pantallas = [
       InicioScreen(app: app, irA: _irA, alCambiar: _refrescar),
-      const PantallaVacia('Citas'),
+      CitasScreen(app: app, alCambiar: _refrescar),
       const PantallaVacia('CRM'),
       const PantallaVacia('Órdenes'),
       const PantallaVacia('Facturas'),
