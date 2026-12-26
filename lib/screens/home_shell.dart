@@ -1,3 +1,4 @@
+import 'crm_screen.dart';
 import 'citas_screen.dart';
 import 'package:flutter/material.dart';
 import '../data/app_servicios.dart';
@@ -23,7 +24,7 @@ class _HomeShellState extends State<HomeShell> {
     final pantallas = [
       InicioScreen(app: app, irA: _irA, alCambiar: _refrescar),
       CitasScreen(app: app, alCambiar: _refrescar),
-      const PantallaVacia('CRM'),
+      CrmScreen(app: app),
       const PantallaVacia('Órdenes'),
       const PantallaVacia('Facturas'),
     ];
