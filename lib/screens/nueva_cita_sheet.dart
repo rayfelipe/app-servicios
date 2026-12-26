@@ -4,14 +4,19 @@ import '../models/cliente.dart';
 
 class NuevaCitaSheet extends StatefulWidget {
   final List<Cliente> clientes;
-  const NuevaCitaSheet({super.key, required this.clientes});
+  final Cliente? clienteInicial;
+  const NuevaCitaSheet({
+    super.key,
+    required this.clientes,
+    this.clienteInicial,
+  });
 
   @override
   State<NuevaCitaSheet> createState() => _NuevaCitaSheetState();
 }
 
 class _NuevaCitaSheetState extends State<NuevaCitaSheet> {
-  late Cliente _cliente = widget.clientes.first;
+  late Cliente _cliente = widget.clienteInicial ?? widget.clientes.first;
   int _hora = 9;
   String _tipo = 'Visita técnica';
 
