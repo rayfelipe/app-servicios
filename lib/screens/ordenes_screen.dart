@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../data/app_servicios.dart';
+import '../models/cliente.dart';
 import '../models/orden_de_servicio.dart';
+import 'nueva_orden_sheet.dart';
 
 class OrdenesScreen extends StatelessWidget {
   final AppServicios app;
@@ -19,24 +21,34 @@ class OrdenesScreen extends StatelessWidget {
     }
   }
 
+  void _aviso(BuildContext context, String texto) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(texto)));
+  }
+
   void _avanzar(BuildContext context, OrdenDeServicio orden) {
     orden.avanzar();
     alCambiar();
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text('OS-${orden.numero}: ${orden.estado}')),
-      );
+    _aviso(context, 'OS-${orden.numero}: ${orden.estado}');
   }
 
   void _reabrir(BuildContext context, OrdenDeServicio orden) {
     orden.reabrir();
     alCambiar();
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text('OS-${orden.numero} reabierta: Pendiente')),
-      );
+    _aviso(context, 'OS-${orden.numero} reabierta: Pendiente');
+  }
+
+  Future<void> _nueva(BuildContext context) async {
+    final cliente = await showModalBottomSheet<Cliente>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => NuevaOrdenSheet(clientes: app.clientes),
+    );
+    if (cliente == null || !context.mounted) return;
+    final orden = app.generarOrden(cliente);
+    alCambiar();
+    _aviso(context, 'Orden OS-${orden.numero} generada para ${cliente.nombre}');
   }
 
   @override
@@ -47,8 +59,13 @@ class OrdenesScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Órdenes de servicio')),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _nueva(context),
+        icon: const Icon(Icons.add),
+        label: const Text('Nueva orden'),
+      ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
         children: [
           Text(
             'Abiertas: $abiertas · Cerradas: $cerradas',
