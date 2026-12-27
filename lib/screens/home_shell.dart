@@ -7,18 +7,24 @@ import 'inicio_screen.dart';
 import 'ordenes_screen.dart';
 
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key});
+  final AppServicios app;
+  const HomeShell({super.key, required this.app});
 
   @override
   State<HomeShell> createState() => _HomeShellState();
 }
 
 class _HomeShellState extends State<HomeShell> {
-  final AppServicios app = AppServicios.demo();
   int _indice = 0;
 
+  AppServicios get app => widget.app;
+
   void _irA(int i) => setState(() => _indice = i);
-  void _refrescar() => setState(() {});
+
+  void _refrescar() {
+    setState(() {});
+    app.guardar(); // cada cambio queda guardado en el teléfono
+  }
 
   @override
   Widget build(BuildContext context) {
