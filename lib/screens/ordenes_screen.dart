@@ -19,13 +19,13 @@ class OrdenesScreen extends StatelessWidget {
     }
   }
 
-  void _cerrar(BuildContext context, OrdenDeServicio orden) {
-    orden.cerrar();
+  void _avanzar(BuildContext context, OrdenDeServicio orden) {
+    orden.avanzar();
     alCambiar();
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(content: Text('Orden OS-${orden.numero} cerrada')),
+        SnackBar(content: Text('OS-${orden.numero}: ${orden.estado}')),
       );
   }
 
@@ -58,11 +58,11 @@ class OrdenesScreen extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 subtitle: Text(
-                  o.estado == 'En curso'
-                      ? '${o.cliente.nombre} · Toca para cerrar'
-                      : o.cliente.nombre,
+                  o.siguienteAccion == null
+                      ? o.cliente.nombre
+                      : '${o.cliente.nombre} · ${o.siguienteAccion}',
                 ),
-                onTap: o.estado == 'En curso' ? () => _cerrar(context, o) : null,
+                onTap: o.abierta ? () => _avanzar(context, o) : null,
                 trailing: Chip(
                   label: Text(o.estado),
                   side: BorderSide(color: _colorEstado(o.estado)),
