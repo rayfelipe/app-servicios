@@ -26,7 +26,7 @@ class _HomeShellState extends State<HomeShell> {
       InicioScreen(app: app, irA: _irA, alCambiar: _refrescar),
       CitasScreen(app: app, alCambiar: _refrescar),
       CrmScreen(app: app, alCambiar: _refrescar, irA: _irA),
-      OrdenesScreen(app: app),
+      OrdenesScreen(app: app, alCambiar: _refrescar),
       const PantallaVacia('Facturas'),
     ];
 

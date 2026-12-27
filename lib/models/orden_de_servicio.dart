@@ -8,4 +8,8 @@ class OrdenDeServicio {
   OrdenDeServicio(this.numero, this.cliente, {this.estado = 'Pendiente'});
 
   bool get abierta => estado != 'Cerrada';
+
+  void cerrar() {
+    estado = 'Cerrada';
+  }
 }

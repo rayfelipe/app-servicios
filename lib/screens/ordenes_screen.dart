@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import '../data/app_servicios.dart';
+import '../models/orden_de_servicio.dart';
 
 class OrdenesScreen extends StatelessWidget {
   final AppServicios app;
-  const OrdenesScreen({super.key, required this.app});
+  final VoidCallback alCambiar;
+
+  const OrdenesScreen({super.key, required this.app, required this.alCambiar});
 
   Color _colorEstado(String estado) {
     switch (estado) {
@@ -14,6 +17,16 @@ class OrdenesScreen extends StatelessWidget {
       default:
         return Colors.orange; // Pendiente
     }
+  }
+
+  void _cerrar(BuildContext context, OrdenDeServicio orden) {
+    orden.cerrar();
+    alCambiar();
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text('Orden OS-${orden.numero} cerrada')),
+      );
   }
 
   @override
@@ -44,7 +57,12 @@ class OrdenesScreen extends StatelessWidget {
                   'OS-${o.numero}',
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
-                subtitle: Text(o.cliente.nombre),
+                subtitle: Text(
+                  o.estado == 'En curso'
+                      ? '${o.cliente.nombre} · Toca para cerrar'
+                      : o.cliente.nombre,
+                ),
+                onTap: o.estado == 'En curso' ? () => _cerrar(context, o) : null,
                 trailing: Chip(
                   label: Text(o.estado),
                   side: BorderSide(color: _colorEstado(o.estado)),
