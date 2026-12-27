@@ -1,9 +1,20 @@
 import 'package:flutter/material.dart';
 import '../data/app_servicios.dart';
+import '../models/cita.dart';
+import '../models/cliente.dart';
+import 'nueva_cita_sheet.dart';
 
 class CrmScreen extends StatefulWidget {
   final AppServicios app;
-  const CrmScreen({super.key, required this.app});
+  final VoidCallback alCambiar;
+  final void Function(int) irA;
+
+  const CrmScreen({
+    super.key,
+    required this.app,
+    required this.alCambiar,
+    required this.irA,
+  });
 
   @override
   State<CrmScreen> createState() => _CrmScreenState();
@@ -11,6 +22,21 @@ class CrmScreen extends StatefulWidget {
 
 class _CrmScreenState extends State<CrmScreen> {
   String _texto = '';
+
+  Future<void> _agendar(Cliente cliente) async {
+    final cita = await showModalBottomSheet<Cita>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => NuevaCitaSheet(
+        clientes: widget.app.clientes,
+        clienteInicial: cliente,
+      ),
+    );
+    if (cita == null || !mounted) return;
+    widget.app.citas.add(cita);
+    widget.alCambiar();
+    widget.irA(1); // pestaña Citas
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +69,10 @@ class _CrmScreenState extends State<CrmScreen> {
                             leading: CircleAvatar(child: Text(c.nombre[0])),
                             title: Text(c.nombre),
                             subtitle: Text(c.estado),
+                            trailing: TextButton(
+                              onPressed: () => _agendar(c),
+                              child: const Text('Agendar'),
+                            ),
                           ),
                         ),
                     ],
