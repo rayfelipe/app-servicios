@@ -29,6 +29,16 @@ class OrdenesScreen extends StatelessWidget {
       );
   }
 
+  void _reabrir(BuildContext context, OrdenDeServicio orden) {
+    orden.reabrir();
+    alCambiar();
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text('OS-${orden.numero} reabierta: Pendiente')),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     final texto = Theme.of(context).textTheme;
@@ -57,12 +67,9 @@ class OrdenesScreen extends StatelessWidget {
                   'OS-${o.numero}',
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
-                subtitle: Text(
-                  o.siguienteAccion == null
-                      ? o.cliente.nombre
-                      : '${o.cliente.nombre} · ${o.siguienteAccion}',
-                ),
+                subtitle: Text('${o.cliente.nombre} · ${o.siguienteAccion}'),
                 onTap: o.abierta ? () => _avanzar(context, o) : null,
+                onLongPress: !o.abierta ? () => _reabrir(context, o) : null,
                 trailing: Chip(
                   label: Text(o.estado),
                   side: BorderSide(color: _colorEstado(o.estado)),

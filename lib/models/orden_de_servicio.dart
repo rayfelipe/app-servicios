@@ -9,15 +9,14 @@ class OrdenDeServicio {
 
   bool get abierta => estado != 'Cerrada';
 
-  // Texto de ayuda según el estado; null si ya no hay nada que hacer
-  String? get siguienteAccion {
+  String get siguienteAccion {
     switch (estado) {
       case 'Pendiente':
         return 'Toca para iniciar';
       case 'En curso':
         return 'Toca para cerrar';
       default:
-        return null;
+        return 'Mantén presionado para reabrir';
     }
   }
 
@@ -29,6 +28,12 @@ class OrdenDeServicio {
       case 'En curso':
         estado = 'Cerrada';
         break;
+    }
+  }
+
+  void reabrir() {
+    if (!abierta) {
+      estado = 'Pendiente';
     }
   }
 }
