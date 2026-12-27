@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/app_servicios.dart';
-import 'pantalla_vacia.dart';
+import 'enabler_screen.dart';
 
 class InicioScreen extends StatelessWidget {
   final AppServicios app;
@@ -43,10 +43,12 @@ class InicioScreen extends StatelessWidget {
     final modulos = [
       _Modulo(Icons.receipt_long, 'OMS', () => irA(3)),
       _Modulo(Icons.people, 'CRM', () => irA(2)),
-      _Modulo(Icons.extension, 'Enabler', () {
+            _Modulo(Icons.extension, 'Enabler', () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => const PantallaVacia('Enabler')),
+          MaterialPageRoute(
+            builder: (_) => EnablerScreen(app: app, alCambiar: alCambiar),
+          ),
         );
       }),
       _Modulo(Icons.credit_card, 'Facturación', () => irA(4)),

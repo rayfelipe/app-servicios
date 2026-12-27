@@ -1,6 +1,7 @@
 import '../models/cita.dart';
 import '../models/cliente.dart';
 import '../models/factura.dart';
+import '../models/integracion.dart';
 import '../models/orden_de_servicio.dart';
 
 class AppServicios {
@@ -8,6 +9,7 @@ class AppServicios {
   final List<Cita> citas = [];
   final List<OrdenDeServicio> ordenes = [];
   final List<Factura> facturas = [];
+  final List<Integracion> integraciones = [];
 
   int _siguienteOrden = 1043;
   int _siguienteFactura = 2211;
@@ -43,6 +45,17 @@ class AppServicios {
       Factura('F-2208', ferreteria, 12400, pagada: true),
     ]);
 
+    app.integraciones.addAll([
+      Integracion('Correo y calendario', 'Sincroniza tus citas',
+          EstadoIntegracion.conectada),
+      Integracion('Pasarela de pagos', 'Cobro de facturas',
+          EstadoIntegracion.pendiente),
+      Integracion('ERP externo', 'Órdenes y clientes',
+          EstadoIntegracion.sinConfigurar),
+      Integracion('WhatsApp Business', 'Recordatorios a clientes',
+          EstadoIntegracion.sinConfigurar),
+    ]);
+
     return app;
   }
 
@@ -53,6 +66,8 @@ class AppServicios {
   }
 
   int get ordenesAbiertas => ordenes.where((o) => o.abierta).length;
+
+  int get integracionesActivas => integraciones.where((i) => i.conectada).length;
 
   double get porCobrar =>
       facturas.where((f) => !f.pagada).fold(0.0, (suma, f) => suma + f.monto);
