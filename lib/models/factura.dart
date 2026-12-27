@@ -5,6 +5,17 @@ class Factura {
   Cliente cliente;
   double monto;
   bool pagada;
+  int? ordenNumero; // orden de la que salió, si aplica
 
-  Factura(this.folio, this.cliente, this.monto, {this.pagada = false});
+  Factura(
+    this.folio,
+    this.cliente,
+    this.monto, {
+    this.pagada = false,
+    this.ordenNumero,
+  });
+
+  void pagar() {
+    pagada = true;
+  }
 }

@@ -10,9 +10,11 @@ class AppServicios {
   final List<Factura> facturas = [];
 
   int _siguienteOrden = 1043;
+  int _siguienteFactura = 2211;
 
   AppServicios();
 
+  // Datos de ejemplo, los mismos del prototipo
   factory AppServicios.demo() {
     final app = AppServicios();
 
@@ -36,9 +38,9 @@ class AppServicios {
     ]);
 
     app.facturas.addAll([
-      Factura('F-2208', ferreteria, 12400, pagada: true),
-      Factura('F-2209', grupoMar, 8750),
       Factura('F-2210', cafe, 3100),
+      Factura('F-2209', grupoMar, 8750),
+      Factura('F-2208', ferreteria, 12400, pagada: true),
     ]);
 
     return app;
@@ -55,10 +57,34 @@ class AppServicios {
   double get porCobrar =>
       facturas.where((f) => !f.pagada).fold(0.0, (suma, f) => suma + f.monto);
 
+  double get cobrado =>
+      facturas.where((f) => f.pagada).fold(0.0, (suma, f) => suma + f.monto);
+
+  // Órdenes cerradas que todavía no tienen factura
+  List<OrdenDeServicio> get ordenesPorFacturar => ordenes
+      .where((o) =>
+          !o.abierta && !facturas.any((f) => f.ordenNumero == o.numero))
+      .toList();
+
   OrdenDeServicio generarOrden(Cliente cliente) {
-    final orden = OrdenDeServicio(_siguienteOrden++, cliente);
+    final orden = OrdenDeServicio(
+      _siguienteOrden++,
+      cliente,
+      estado: 'Pendiente',
+    );
     ordenes.insert(0, orden);
     return orden;
+  }
+
+  Factura facturarOrden(OrdenDeServicio orden, double monto) {
+    final factura = Factura(
+      'F-${_siguienteFactura++}',
+      orden.cliente,
+      monto,
+      ordenNumero: orden.numero,
+    );
+    facturas.insert(0, factura);
+    return factura;
   }
 
   List<Cliente> buscarClientes(String texto) {

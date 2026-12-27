@@ -1,9 +1,9 @@
-import 'crm_screen.dart';
-import 'citas_screen.dart';
 import 'package:flutter/material.dart';
 import '../data/app_servicios.dart';
+import 'citas_screen.dart';
+import 'crm_screen.dart';
+import 'facturas_screen.dart';
 import 'inicio_screen.dart';
-import 'pantalla_vacia.dart';
 import 'ordenes_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -22,12 +22,12 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
-    final pantallas = [
+    final pantallas = <Widget>[
       InicioScreen(app: app, irA: _irA, alCambiar: _refrescar),
       CitasScreen(app: app, alCambiar: _refrescar),
       CrmScreen(app: app, alCambiar: _refrescar, irA: _irA),
       OrdenesScreen(app: app, alCambiar: _refrescar),
-      const PantallaVacia('Facturas'),
+      FacturasScreen(app: app, alCambiar: _refrescar),
     ];
 
     return Scaffold(
